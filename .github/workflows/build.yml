@@ -1,0 +1,57 @@
+name: build-iso
+
+# The point release comes from the VERSION file (e.g. 13.8). Changing it on main builds the ISO and
+# publishes/updates the GitHub Release "v<VERSION>". Other runs only build and keep the ISO as an artifact.
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  pull_request:
+  schedule:
+    - cron: '0 4 * * 1'      # weekly: picks up new trixie point releases and security updates
+  workflow_dispatch:
+
+permissions:
+  contents: write      # needed to create the release
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    container:
+      image: debian:trixie    # clean Debian trixie, as the scripts expect
+    steps:
+      - name: Install git (needed by actions/checkout in a bare container)
+        run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git ca-certificates
+      - uses: actions/checkout@v4
+      - name: Build ISO
+        run: ./build.sh
+        env:
+          WORK: /build
+      - name: Read version
+        id: ver
+        run: echo "v=$(tr -d '[:space:]' < VERSION)" >> "$GITHUB_OUTPUT"
+      - name: Show checksums
+        run: cat /build/iso/SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: debian-netinst-cloud-iso
+          path: |
+            /build/iso/*.iso
+            /build/iso/SHA256SUMS
+            /build/iso/SHA512SUMS
+          if-no-files-found: error
+          retention-days: 14
+      - name: Publish release v${{ steps.ver.outputs.v }}
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.ver.outputs.v }}
+          name: Debian ${{ steps.ver.outputs.v }} netinst-cloud (amd64, BIOS+UEFI, text/serial)
+          body: |
+            Offline Debian ${{ steps.ver.outputs.v }} (trixie) installer, amd64, BIOS+UEFI hybrid, text/serial console, English.
+            Installs a minbase system with the cloud kernel and openssh-server. Verify with SHA256SUMS.
+          files: |
+            /build/iso/*.iso
+            /build/iso/SHA256SUMS
+            /build/iso/SHA512SUMS

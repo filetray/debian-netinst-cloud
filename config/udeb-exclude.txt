@@ -1,0 +1,22 @@
+# Installer packages (udebs) that are NOT shipped on the ISO. One extended regex per line,
+# matched against the package name. Target: text-mode, English-only installs on VMs.
+# --- graphical installer, fonts, X
+^fonts-
+^libgtk|^libgdk|^libgail|^libatk|^libatspi|^at-spi|^libvte|^libcairo|^libpango
+^libharfbuzz|^libfreetype|^fontconfig|^libpixman|^libepoxy|^libinput|^libevdev|^libmtdev
+^libx|^xserver|^x11-|^xkb-data|^matchbox|^gtk2-engines|^cdebconf-gtk|^rootskel-gtk
+^libthai|^libdatrie|^libdrm|^libpng|^libgdk-pixbuf|^libgdk
+# --- accessibility, sound, braille
+^espeak|^brltty|^speakup|^alsa-utils|^libasound|^sound-modules|^espeakup
+# --- wireless, firewire, pcmcia, mmc, mtd, usb-serial: not on VMs
+^nic-usb|^nic-wireless|^wpasupplicant|^wireless-|^libiw|^rfkill|^firewire-|^pcmcia|^nic-pcmcia|^mmc-|^mtd-|^usb-serial|^drm-core
+^libnl-|^libqrtr|^qrtr|^rmtfs|^tqftpserv|^protection-domain
+# --- storage layers and filesystems we do not install onto
+^btrfs|^partman-btrfs|^xfs|^partman-xfs|^jfs|^partman-jfs|^f2fs|^ntfs|^udf-modules|^squashfs-modules
+^lvm|^partman-lvm|^partman-auto-lvm|^lvmcfg|^mdadm|^mdcfg|^partman-md|^partman-auto-raid|^md-modules
+^multipath|^partman-multipath|^kpartx|^open-iscsi|^libisns|^partman-iscsi|^partman-nbd|^nbd
+^cryptsetup|^libcryptsetup|^partman-crypto|^partman-auto-crypto|^crypto-dm
+# --- other installer front-ends, flavours and extras
+^live-installer|^debian-edu|^kickseed|^initrd-kickseed|^simple-cdd|^depthcharge|^oldsys-preseed
+^network-console|^ppp|^wide-dhcpv6|^rdnssd|^ndisc6|^strace-udeb|^screen-udeb|^hdparm|^beep-udeb|^kexec
+^console-keymaps-(acorn|amiga|atari|dec|mac|sun|usb)|^console-setup-(sun|amiga|atari)

@@ -1,0 +1,13 @@
+# Extra packages dropped from the installer initrd only (on top of config/udeb-exclude.txt).
+# Matched as regexes against the start of each line of debian-installer's pkg-lists files.
+^brltty
+^nano-udeb
+^wireless-regdb
+^screen-udeb
+^strace-udeb
+^bogl-bterm
+^fb-modules
+^uinput-modules
+^usb-serial-modules
+^nic-usb-modules
+^nic-pcmcia
