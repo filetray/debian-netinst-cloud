@@ -23,7 +23,7 @@ jobs:
     steps:
       - name: Install git (needed by actions/checkout in a bare container)
         run: apt-get update -qq && apt-get install -y -qq --no-install-recommends git ca-certificates
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build ISO
         run: ./build.sh
         env:
@@ -33,7 +33,7 @@ jobs:
         run: echo "v=$(tr -d '[:space:]' < VERSION)" >> "$GITHUB_OUTPUT"
       - name: Show checksums
         run: cat /build/iso/SHA256SUMS
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: debian-netinst-cloud-iso
           path: |
@@ -44,7 +44,7 @@ jobs:
           retention-days: 14
       - name: Publish release v${{ steps.ver.outputs.v }}
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.ver.outputs.v }}
           name: Debian ${{ steps.ver.outputs.v }} netinst-cloud (amd64, BIOS+UEFI, text/serial)
